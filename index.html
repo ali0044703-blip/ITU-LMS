@@ -1,0 +1,851 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="ITU Learning Management System student project">
+
+  <title>ITU Learn | Learning Management System</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- LOGIN AND REGISTRATION -->
+
+  <main id="auth-screen" class="auth-screen">
+
+    <section class="auth-brand-panel">
+
+      <div class="brand-lockup">
+        <div class="brand-mark">ITU</div>
+
+        <div>
+          <strong>Information Technology University</strong>
+          <span>PUNJAB · STUDENT LEARNING PORTAL</span>
+        </div>
+      </div>
+
+      <div class="auth-brand-copy">
+
+        <span class="eyebrow light">
+          INFORMATION TECHNOLOGY UNIVERSITY · PUNJAB
+        </span>
+
+        <h1>
+          Ideas into impact.<br>
+          <em>Learning without limits.</em>
+        </h1>
+
+        <p>
+          A dedicated academic space for the ITU community
+          to explore courses, manage assignments and keep
+          learning moving forward.
+        </p>
+
+        <div class="brand-orbit orbit-one"></div>
+        <div class="brand-orbit orbit-two"></div>
+
+      </div>
+
+      <!-- <div class="brand-footer">
+        A student-developed project · Not an official ITU service
+      </div> -->
+
+    </section>
+
+
+    <section class="auth-form-panel">
+
+      <div class="auth-mobile-brand">
+        <div class="brand-mark">ITU</div>
+        <strong>ITU Learn</strong>
+      </div>
+
+      <div class="auth-card">
+
+        <span class="eyebrow">
+          INFORMATION TECHNOLOGY UNIVERSITY · PUNJAB
+        </span>
+
+        <h2 id="auth-title">Welcome back</h2>
+
+        <p id="auth-subtitle" class="muted">
+          Sign in to continue to your learning space.
+        </p>
+
+
+        <!-- LOGIN FORM -->
+
+        <form id="login-form" class="auth-form">
+
+          <label>
+            Email address
+
+            <input
+              id="login-email"
+              type="email"
+              placeholder="name@example.com"
+              autocomplete="email"
+              required
+            >
+          </label>
+
+          <label>
+            Password
+
+            <input
+              id="login-password"
+              type="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+              minlength="6"
+            >
+          </label>
+
+          <button class="btn btn-primary btn-full" type="submit">
+            Sign in <span>→</span>
+          </button>
+
+        </form>
+
+
+        <!-- REGISTRATION FORM -->
+
+        <form id="register-form" class="auth-form hidden">
+
+          <label>
+            Full name
+
+            <input
+              id="register-name"
+              type="text"
+              placeholder="Your full name"
+              autocomplete="name"
+              required
+              maxlength="80"
+            >
+          </label>
+
+          <label>
+            Email address
+
+            <input
+              id="register-email"
+              type="email"
+              placeholder="name@example.com"
+              autocomplete="email"
+              required
+            >
+          </label>
+
+          <label>
+            Password
+
+            <input
+              id="register-password"
+              type="password"
+              placeholder="At least 6 characters"
+              autocomplete="new-password"
+              required
+              minlength="6"
+            >
+          </label>
+
+          <button class="btn btn-primary btn-full" type="submit">
+            Create account <span>→</span>
+          </button>
+
+        </form>
+
+
+        <p class="auth-switch">
+          <span id="auth-switch-text">New to ITU Learn?</span>
+
+          <button
+            id="auth-switch"
+            class="text-button"
+            type="button"
+          >
+            Create an account
+          </button>
+        </p>
+
+        <p class="auth-note">
+          Use a test account for this project.
+          Never use another person's password.
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+
+  <!-- MAIN APPLICATION -->
+
+  <div id="app-screen" class="app-shell hidden">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+      <a class="sidebar-brand" href="#" aria-label="ITU Learn home">
+
+        <div class="brand-mark">ITU</div>
+
+        <div>
+          <strong>ITU Learn</strong>
+          <span>INFORMATION TECHNOLOGY UNIVERSITY</span>
+        </div>
+
+      </a>
+
+
+      <div class="sidebar-label">WORKSPACE</div>
+
+
+      <nav class="side-nav">
+
+        <button class="nav-link active" data-page="dashboard">
+          <span class="nav-icon">▦</span>
+          Dashboard
+        </button>
+
+        <button class="nav-link" data-page="courses">
+          <span class="nav-icon">▤</span>
+          Courses
+        </button>
+
+        <button class="nav-link" data-page="assignments">
+          <span class="nav-icon">☷</span>
+          Assignments
+        </button>
+
+      </nav>
+
+
+      <div class="sidebar-bottom">
+
+        <div class="help-card">
+
+          <span class="help-spark">✦</span>
+
+          <strong>Keep learning</strong>
+
+          <p>
+            Small steps today lead to big achievements tomorrow.
+          </p>
+
+        </div>
+
+
+        <button id="logout-btn" class="logout-btn">
+          <span>↪</span>
+          Sign out
+        </button>
+
+
+        <!-- <div class="sidebar-disclaimer">
+          Student project · Not an official ITU system
+        </div> -->
+
+      </div>
+
+    </aside>
+
+
+
+    <!-- MAIN CONTENT -->
+
+    <section class="main-column">
+
+      <header class="topbar">
+
+        <button
+          id="menu-toggle"
+          class="menu-toggle"
+          aria-label="Toggle navigation"
+        >
+          ☰
+        </button>
+
+        <div class="breadcrumb">
+          ITU Learn
+          <span>/</span>
+          <strong id="breadcrumb-current">Dashboard</strong>
+        </div>
+
+        <div class="topbar-user">
+
+          <div class="avatar" id="user-avatar">S</div>
+
+          <div>
+            <strong id="user-name">Student</strong>
+            <span id="user-email">student@example.com</span>
+          </div>
+
+        </div>
+
+      </header>
+
+
+
+      <main class="page-content">
+
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard-page" class="page">
+
+          <div class="welcome-row">
+
+            <div>
+
+              <span class="eyebrow">YOUR ACADEMIC SPACE</span>
+
+              <h1 id="welcome-heading">Good to see you.</h1>
+
+              <p class="muted">
+                Here’s what is happening in your learning space.
+              </p>
+
+            </div>
+
+            <div class="date-chip">
+              <span>◷</span>
+              <span id="today-date"></span>
+            </div>
+
+          </div>
+
+
+
+          <!-- HERO BANNER -->
+
+          <div class="hero-banner">
+
+            <div class="hero-copy">
+
+              <span class="hero-kicker">
+                INFORMATION TECHNOLOGY UNIVERSITY · PUNJAB
+              </span>
+
+              <h2>
+                Knowledge. Innovation.<br>
+                <em>Your next step.</em>
+              </h2>
+
+              <p>
+                Welcome to your student learning space.
+                Keep courses, assignments and academic progress
+                organised in one place.
+              </p>
+
+              <button class="btn btn-light" data-go="courses">
+                Explore courses <span>→</span>
+              </button>
+
+            </div>
+
+
+            <div class="hero-decoration">
+
+              <div class="hero-circle circle-a"></div>
+              <div class="hero-circle circle-b"></div>
+
+              <div class="hero-initials">
+                ITU<span>+</span>
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- STATISTICS -->
+
+          <div class="section-heading">
+
+            <div>
+              <span class="eyebrow">AT A GLANCE</span>
+              <h2>Your overview</h2>
+            </div>
+
+          </div>
+
+
+          <div class="stats-grid">
+
+            <article class="stat-card">
+
+              <div class="stat-icon purple">▤</div>
+
+              <div>
+                <span>Available courses</span>
+                <strong id="stat-courses">0</strong>
+                <small>In your learning space</small>
+              </div>
+
+            </article>
+
+
+            <article class="stat-card">
+
+              <div class="stat-icon peach">☷</div>
+
+              <div>
+                <span>Total assignments</span>
+                <strong id="stat-assignments">0</strong>
+                <small>Across all courses</small>
+              </div>
+
+            </article>
+
+
+            <article class="stat-card">
+
+              <div class="stat-icon green">✓</div>
+
+              <div>
+                <span>Completed</span>
+                <strong id="stat-completed">0</strong>
+                <small>Your completed work</small>
+              </div>
+
+            </article>
+
+
+            <article class="stat-card">
+
+              <div class="stat-icon blue">◷</div>
+
+              <div>
+                <span>Upcoming</span>
+                <strong id="stat-upcoming">0</strong>
+                <small>Deadlines ahead</small>
+              </div>
+
+            </article>
+
+          </div>
+
+
+
+          <!-- DASHBOARD LOWER SECTION -->
+
+          <div class="dashboard-columns">
+
+            <section class="content-card">
+
+              <div class="card-heading">
+
+                <div>
+                  <span class="eyebrow">KEEP EXPLORING</span>
+                  <h3>Recent courses</h3>
+                </div>
+
+                <button class="text-button" data-go="courses">
+                  View all →
+                </button>
+
+              </div>
+
+              <div id="dashboard-courses" class="mini-course-list"></div>
+
+            </section>
+
+
+
+            <section class="content-card">
+
+              <div class="card-heading">
+
+                <div>
+                  <span class="eyebrow">STAY ON TRACK</span>
+                  <h3>Upcoming deadlines</h3>
+                </div>
+
+                <button class="text-button" data-go="assignments">
+                  View all →
+                </button>
+
+              </div>
+
+              <div id="dashboard-deadlines" class="deadline-list"></div>
+
+            </section>
+
+          </div>
+
+        </section>
+
+
+
+        <!-- COURSES PAGE -->
+
+        <section id="courses-page" class="page hidden">
+
+          <div class="page-title-row">
+
+            <div>
+
+              <span class="eyebrow">YOUR LEARNING</span>
+
+              <h1>Courses</h1>
+
+              <p class="muted">
+                Explore courses shared in your ITU Learn space.
+              </p>
+
+            </div>
+
+            <button id="add-course-btn" class="btn btn-primary">
+              ＋ Add course
+            </button>
+
+          </div>
+
+
+          <div class="toolbar">
+
+            <div class="search-box">
+              <span>⌕</span>
+
+              <input
+                id="course-search"
+                type="search"
+                placeholder="Search courses or course codes..."
+              >
+            </div>
+
+            <span id="course-count" class="muted small-text">
+              0 courses
+            </span>
+
+          </div>
+
+
+          <div id="courses-grid" class="courses-grid"></div>
+
+        </section>
+
+
+
+        <!-- ASSIGNMENTS PAGE -->
+
+        <section id="assignments-page" class="page hidden">
+
+          <div class="page-title-row">
+
+            <div>
+
+              <span class="eyebrow">PLAN YOUR WORK</span>
+
+              <h1>Assignments</h1>
+
+              <p class="muted">
+                Keep track of tasks and celebrate your progress.
+              </p>
+
+            </div>
+
+            <button id="add-assignment-btn" class="btn btn-primary">
+              ＋ Add assignment
+            </button>
+
+          </div>
+
+
+          <div class="assignment-filters">
+
+            <button class="filter-btn active" data-filter="all">
+              All
+            </button>
+
+            <button class="filter-btn" data-filter="pending">
+              Pending
+            </button>
+
+            <button class="filter-btn" data-filter="completed">
+              Completed
+            </button>
+
+          </div>
+
+
+          <div id="assignments-list" class="assignments-list"></div>
+
+        </section>
+
+      </main>
+
+
+
+      <footer class="app-footer">
+
+        <span>ITU Learn · Student-developed project</span>
+
+        <!-- <span>
+          Lahore, Pakistan · Not an official ITU service
+        </span> -->
+
+      </footer>
+
+    </section>
+
+  </div>
+
+
+
+  <!-- ADD COURSE DIALOG -->
+
+  <dialog id="course-dialog" class="modal">
+
+    <form id="course-form" class="modal-card">
+
+      <div class="modal-heading">
+
+        <div>
+          <span class="eyebrow">COURSE DETAILS</span>
+          <h2 id="course-dialog-title">Add a course</h2>
+        </div>
+
+        <button
+          type="button"
+          class="modal-close"
+          data-close="course-dialog"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <input id="course-id" type="hidden">
+
+
+      <label>
+        Course name
+
+        <input
+          id="course-name"
+          required
+          maxlength="100"
+          placeholder="e.g. Introduction to Programming"
+        >
+      </label>
+
+
+      <label>
+        Course code
+
+        <input
+          id="course-code"
+          required
+          maxlength="20"
+          placeholder="e.g. CS101"
+        >
+      </label>
+
+
+      <label>
+        Instructor name
+
+        <input
+          id="course-instructor"
+          required
+          maxlength="80"
+          placeholder="Instructor's name"
+        >
+      </label>
+
+
+      <label>
+        Description
+
+        <textarea
+          id="course-description"
+          rows="3"
+          required
+          maxlength="600"
+          placeholder="What will students learn in this course?"
+        ></textarea>
+      </label>
+
+
+      <div class="modal-actions">
+
+        <button
+          type="button"
+          class="btn btn-outline"
+          data-close="course-dialog"
+        >
+          Cancel
+        </button>
+
+        <button type="submit" class="btn btn-primary">
+          Save course
+        </button>
+
+      </div>
+
+    </form>
+
+  </dialog>
+
+
+
+  <!-- ADD ASSIGNMENT DIALOG -->
+
+  <dialog id="assignment-dialog" class="modal">
+
+    <form id="assignment-form" class="modal-card">
+
+      <div class="modal-heading">
+
+        <div>
+          <span class="eyebrow">TASK DETAILS</span>
+          <h2 id="assignment-dialog-title">Add an assignment</h2>
+        </div>
+
+        <button
+          type="button"
+          class="modal-close"
+          data-close="assignment-dialog"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <input id="assignment-id" type="hidden">
+
+
+      <label>
+        Assignment title
+
+        <input
+          id="assignment-title"
+          required
+          maxlength="120"
+          placeholder="e.g. Programming task 1"
+        >
+      </label>
+
+
+      <label>
+        Course
+
+        <select id="assignment-course" required>
+          <option value="">Choose a course</option>
+        </select>
+      </label>
+
+
+      <label>
+        Description
+
+        <textarea
+          id="assignment-description"
+          rows="3"
+          required
+          maxlength="1000"
+          placeholder="Describe the assignment..."
+        ></textarea>
+      </label>
+
+
+      <label>
+        Deadline
+
+        <input id="assignment-deadline" type="date" required>
+      </label>
+
+
+      <div class="modal-actions">
+
+        <button
+          type="button"
+          class="btn btn-outline"
+          data-close="assignment-dialog"
+        >
+          Cancel
+        </button>
+
+        <button type="submit" class="btn btn-primary">
+          Save assignment
+        </button>
+
+      </div>
+
+    </form>
+
+  </dialog>
+
+
+
+  <!-- COURSE DETAILS DIALOG -->
+
+  <dialog id="course-detail-dialog" class="modal">
+
+    <div class="modal-card">
+
+      <div class="modal-heading">
+
+        <div>
+          <span class="eyebrow">COURSE OVERVIEW</span>
+          <h2 id="detail-course-name">Course</h2>
+        </div>
+
+        <button
+          type="button"
+          class="modal-close"
+          data-close="course-detail-dialog"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <div id="course-detail-content"></div>
+
+
+      <div class="modal-actions">
+
+        <button
+          type="button"
+          class="btn btn-outline"
+          data-close="course-detail-dialog"
+        >
+          Close
+        </button>
+
+      </div>
+
+    </div>
+
+  </dialog>
+
+
+
+  <script type="module" src="script.js"></script>
+
+</body>
+</html>
