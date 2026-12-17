@@ -9,6 +9,7 @@ let currentRole = null;
 let courses = [];
 let assignments = [];
 let completedIds = new Set();
+let courseOfferings = [];
 
 let activePage = "dashboard";
 let assignmentFilter = "all";
@@ -275,7 +276,31 @@ async function loadData() {
     const courseData = checkError(courseResult);
     const assignmentData = checkError(assignmentResult);
     const completionData = checkError(completionResult);
+   let offeringQuery = supabase
+    .from("course_offerings")
+    .select("*");
 
+// Teachers only see their assigned classes
+if (currentRole === "teacher") {
+    offeringQuery = offeringQuery.eq(
+        "teacher_id",
+        currentUser.id
+    );
+}
+
+// Students do not create assignments
+if (currentRole === "student") {
+    offeringQuery = offeringQuery.eq(
+        "id",
+        "00000000-0000-0000-0000-000000000000"
+    );
+}
+
+const offeringResult = await offeringQuery;
+
+const offeringData = checkError(offeringResult);
+
+courseOfferings = offeringData;
     courses = courseData.map(item => ({
       id: item.id,
       name: item.name,
@@ -286,13 +311,14 @@ async function loadData() {
     }));
 
     assignments = assignmentData.map(item => ({
-      id: item.id,
-      title: item.title,
-      courseId: item.course_id,
-      description: item.description,
-      deadline: item.deadline,
-      ownerUid: item.owner_id
-    }));
+    id: item.id,
+    title: item.title,
+    courseId: item.course_id,
+    offeringId: item.offering_id,
+    description: item.description,
+    deadline: item.deadline,
+    ownerUid: item.owner_id
+}));
 
     completedIds = new Set(
       completionData.map(item => item.assignment_id)
@@ -699,22 +725,33 @@ function openAssignmentDialog(item = null) {
   $("assignment-dialog-title").textContent =
     item ? "Edit assignment" : "Add an assignment";
 
-  $("assignment-course").innerHTML =
+ $("assignment-course").innerHTML =
 
-    '<option value="">Choose a course</option>' +
+    '<option value="">Choose a class</option>' +
 
-    courses.map(c => `
+    courseOfferings.map(offering => {
 
-      <option value="${c.id}">
-        ${escapeHTML(c.code)} — ${escapeHTML(c.name)}
-      </option>
+        const course = courses.find(
+            c => c.id === offering.course_id
+        );
 
-    `).join("");
+        if (!course) return "";
+
+        return `
+            <option value="${offering.id}">
+                ${escapeHTML(course.code)} -
+                ${escapeHTML(course.name)}
+                (Semester ${offering.semester},
+                Section ${escapeHTML(offering.section)})
+            </option>
+        `;
+
+    }).join("");
 
   if (item) {
 
     $("assignment-title").value = item.title;
-    $("assignment-course").value = item.courseId;
+    $("assignment-course").value = item.offeringId || "";
     $("assignment-description").value = item.description;
     $("assignment-deadline").value = item.deadline;
 
@@ -824,19 +861,30 @@ $("assignment-form").addEventListener("submit", async event => {
 
   const id = $("assignment-id").value;
 
-  const courseId = $("assignment-course").value;
+const offeringId = $("assignment-course").value;
 
-  const data = {
+const selectedOffering = courseOfferings.find(
+    offering => offering.id === offeringId
+);
+
+if (!selectedOffering) {
+    toast("Please select a valid course offering.", true);
+    return;
+}
+
+const data = {
 
     title: $("assignment-title").value.trim(),
 
-    course_id: courseId,
+    course_id: selectedOffering.course_id,
+
+    offering_id: offeringId,
 
     description: $("assignment-description").value.trim(),
 
     deadline: $("assignment-deadline").value
 
-  };
+};
 
   try {
 
